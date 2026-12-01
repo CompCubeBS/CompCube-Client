@@ -83,6 +83,7 @@ export interface UserProfileFull {
 	beatKhanaId: string | null;
 	avatarUrl: string;
 	flair: Flair[];
+	permissions: string[];
 	banned: boolean;
 	competetiveData: CompetitiveInfo[];
 	lastPlayed: IsoDate | null;
