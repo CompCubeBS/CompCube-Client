@@ -16,7 +16,7 @@ import type {
 	ServerStatus,
 	TokenResponse,
 	UserProfile,
-	UserProfileFull
+	UserProfileFull, Match
 } from './types.js';
 
 /** the server never returns more than this many leaderboard rows per request */
@@ -141,6 +141,10 @@ export class RestApi {
 
 	getServerStatus(): Promise<ServerStatus> {
 		return this.http.json<ServerStatus>('/api/server/status');
+	}
+
+	getRecentMatches(count: number): Promise<Match[]> {
+		return this.http.json<Match[]>(`/api/match/recent?count=${count}`);
 	}
 
 	/** not served by the current c# server, resolves to null until it is */

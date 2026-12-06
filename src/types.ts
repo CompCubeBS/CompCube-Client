@@ -96,6 +96,36 @@ export interface ServerStatus {
 	state: ServerState;
 }
 
+export interface Match {
+	guid: string;
+	redUserProfile: UserProfileFull;
+	blueUserProfile: UserProfileFull;
+	unfinished: boolean;
+	eloTransfer: number;
+	startTime: IsoDate;
+	rounds: MatchRound[];
+}
+
+export interface MatchRound {
+	roundNumber: number;
+	isRedPick: boolean;
+	beatmap: BeatmapDataFull;
+	isReplay: boolean;
+	damageMultiplier: number;
+	redScore: Score;
+	blueScore: Score;
+	redHealthPostRound: number;
+	blueHealthPostRound: number;
+}
+
+export interface Score {
+	points: number;
+	relativeScore: number;
+	proMode: boolean;
+	misses: number;
+	fullCombo: boolean;
+}
+
 export interface BeatmapData {
 	guid: string;
 	hash: string;
@@ -139,16 +169,6 @@ export interface EventData {
 	eventOwner: string;
 	eventOwnerId: number;
 	availableToJoin: boolean;
-}
-
-/** match results as the server sends them to the game, no rest route returns these yet */
-export interface MatchResultsData {
-	winner: UserProfileFull[];
-	loser: UserProfileFull[];
-	mmrChange: number;
-	premature: boolean;
-	id: number;
-	time: IsoDate;
 }
 
 /** beatkhana oauth tokens, passed through by /oauth/refresh and /oauth/callback */
