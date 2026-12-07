@@ -144,7 +144,7 @@ export class RestApi {
 	}
 
 	getRecentMatches(count: number): Promise<Match[]> {
-		return this.http.json<Match[]>(`/api/match/recent?count=${count}`);
+		return this.http.json<Match[]>(`/api/match/recent`, {query: { count: count } });
 	}
 
 	/** not served by the current c# server, resolves to null until it is */
