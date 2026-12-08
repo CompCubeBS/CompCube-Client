@@ -147,6 +147,14 @@ export class RestApi {
 		return this.http.json<Match[]>(`/api/match/recent`, {query: { count: count } });
 	}
 
+	getUserRecentMatches(platformId: string, start: number, step: number) : Promise<Match[]> {
+		return this.http.json<Match[]>(`/api/user/id/${platformId}/recentMatches`, {query: { start: start, step: step } });
+	}
+
+	getUserTopMatches(platformId: string, start: number, step: number) : Promise<Match[]> {
+		return this.http.json<Match[]>(`/api/user/id/${platformId}/topMatches`, {query: { start: start, step: step } });
+	}
+
 	/** not served by the current c# server, resolves to null until it is */
 	getQueues(): Promise<Queue[] | null> {
 		return orNull(this.http.json<Queue[]>('/api/queues'));
