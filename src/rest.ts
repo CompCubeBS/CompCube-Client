@@ -56,6 +56,10 @@ export class RestApi {
 		return this.http.json<UserProfileFull>('/api/user/@me', { auth: true });
 	}
 
+	searchPlayers(query: string, count: number): Promise<UserProfileFull[]> {
+		return this.http.json<UserProfileFull[]>('/api/search/players', { query: { query, count } });
+	}
+
 	/** returns null when the player does not exist */
 	getUser(platformId: string): Promise<UserProfileFull | null> {
 		return orNull(this.http.json<UserProfileFull>(`/api/user/id/${encodeURIComponent(platformId)}`));
