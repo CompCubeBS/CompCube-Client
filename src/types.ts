@@ -68,6 +68,7 @@ export interface CompetitiveInfo {
 /** short profile, used by the leaderboard endpoints */
 export interface UserProfile {
 	guid: string;
+	country: string;
 	username: string;
 	platformId: string;
 	avatarUrl: string;
@@ -80,6 +81,7 @@ export interface UserProfile {
 export interface UserProfileFull {
 	username: string;
 	platformId: string;
+	country: string;
 	beatKhanaId: string | null;
 	avatarUrl: string;
 	flair: Flair[];
