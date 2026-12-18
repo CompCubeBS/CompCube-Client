@@ -68,7 +68,7 @@ export interface CompetitiveInfo {
 /** short profile, used by the leaderboard endpoints */
 export interface UserProfile {
 	guid: string;
-	userName: string;
+	username: string;
 	platformId: string;
 	avatarUrl: string;
 	banned: boolean;
