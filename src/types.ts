@@ -59,6 +59,7 @@ export interface CompetitiveInfo {
 	season: number;
 	elo: number;
 	rank: number;
+	countryRank: number;
 	wins: number;
 	totalGames: number;
 	winstreak: number;
