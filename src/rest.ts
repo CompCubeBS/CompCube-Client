@@ -98,12 +98,20 @@ export class RestApi {
 	// leaderboard
 
 	/** raw range call, start is a zero based offset and range is capped at 10 by the server */
-	getLeaderboardRange(start: number, range: number): Promise<UserProfile[]> {
-		return this.http.json<UserProfile[]>('/api/leaderboard/range/', { query: { start, range } });
+	getLeaderboardRange(start: number, range: number, countryFilter?: string[]): Promise<UserProfile[]> {
+		return this.http.json<UserProfile[]>('/api/leaderboard/range/', {
+			query: {
+				start,
+				range,
+				countryFilter: countryFilter?.length
+					? countryFilter.map((country) => country.toUpperCase()).join(',')
+					: undefined
+			}
+		});
 	}
 
 	/** page is one based, larger page sizes are fetched in chunks of 10 */
-	async getLeaderboard(page = 1, pageSize = 50): Promise<LeaderboardPage> {
+	async getLeaderboard(page = 1, pageSize = 50, countryFilter?: string[]): Promise<LeaderboardPage> {
 		const safePage = Math.max(1, Math.floor(page));
 		const safeSize = Math.max(1, Math.min(100, Math.floor(pageSize)));
 		const start = (safePage - 1) * safeSize;
@@ -113,7 +121,7 @@ export class RestApi {
 		for (let offset = 0; offset < safeSize; offset += LEADERBOARD_CHUNK) {
 			const range = Math.min(LEADERBOARD_CHUNK, safeSize - offset);
 
-			requests.push(this.getLeaderboardRange(start + offset, range));
+			requests.push(this.getLeaderboardRange(start + offset, range, countryFilter));
 		}
 
 		const chunks = await Promise.all(requests);
